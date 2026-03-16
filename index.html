@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clan King Team Championship</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+Clan King Team Championship
+</header>
+
+<div class="container">
+
+<div class="counter">
+Teams: <span id="teams">0</span> / 16
+</div>
+
+<form id="teamForm">
+
+<h3>Team Information</h3>
+
+<input type="text" id="teamName" placeholder="Team Name" required>
+<input type="text" id="leaderName" placeholder="Leader Name" required>
+<input type="tel" id="whatsapp" placeholder="WhatsApp Number" required>
+
+<h3>Players</h3>
+
+<input type="text" id="p1" placeholder="Player 1 Name" required>
+<input type="text" id="p1id" placeholder="Player 1 ID" required>
+
+<input type="text" id="p2" placeholder="Player 2 Name" required>
+<input type="text" id="p2id" placeholder="Player 2 ID" required>
+
+<input type="text" id="p3" placeholder="Player 3 Name" required>
+<input type="text" id="p3id" placeholder="Player 3 ID" required>
+
+<input type="text" id="p4" placeholder="Player 4 Name" required>
+<input type="text" id="p4id" placeholder="Player 4 ID" required>
+
+<button type="submit">Register Team</button>
+
+</form>
+
+<br>
+
+<button onclick="openRound()">Knockout Stage</button>
+
+<br><br>
+
+<a href="admin.html">
+<button>Admin Panel</button>
+</a>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

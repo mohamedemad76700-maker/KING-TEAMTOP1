@@ -1,0 +1,39 @@
+function login(){
+
+if(pass.value == "112233"){
+
+panel.style.display="block"
+
+load()
+
+}else{
+
+alert("Wrong Password")
+
+}
+
+}
+
+function load(){
+
+let teams = JSON.parse(localStorage.getItem("teams")) || []
+
+let table = document.getElementById("table")
+
+teams.forEach(team=>{
+
+let row = table.insertRow()
+
+row.insertCell(0).innerHTML="<img src='"+team.logo+"'>"
+
+row.insertCell(1).innerText=team.teamName
+
+row.insertCell(2).innerText=team.leader
+
+row.insertCell(3).innerText=team.whatsapp
+
+row.insertCell(4).innerText=team.players.join(",")
+
+})
+
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Knockout Stage</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.match{
+background:#111;
+padding:15px;
+margin:10px;
+border-radius:8px;
+font-size:18px;
+}
+
+.round{
+margin-bottom:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Knockout Stage
+</header>
+
+<div class="container">
+
+<div class="round">
+
+<h2>Round of 16</h2>
+<div id="round16"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let teams = JSON.parse(localStorage.getItem("teams")) || []
+
+function shuffle(array){
+
+for(let i=array.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1))
+[array[i],array[j]]=[array[j],array[i]]
+
+}
+
+}
+
+shuffle(teams)
+
+let r16=document.getElementById("round16")
+
+for(let i=0;i<teams.length;i+=2){
+
+let div=document.createElement("div")
+div.className="match"
+
+div.innerText=teams[i].name+" VS "+teams[i+1].name
+
+r16.appendChild(div)
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+Admin Panel
+</header>
+
+<div class="container">
+
+<input type="password" id="pass" placeholder="Admin Password">
+<button onclick="login()">Login</button>
+
+<div id="panel" style="display:none">
+
+<h2>Registered Teams</h2>
+
+<table id="teamsTable">
+
+<tr>
+<th>Team</th>
+<th>Leader</th>
+<th>WhatsApp</th>
+<th>Players</th>
+<th>Actions</th>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="reset()">Reset Tournament</button>
+
+</div>
+
+</div>
+
+<script>
+
+let teams = JSON.parse(localStorage.getItem("teams")) || []
+
+function login(){
+
+let pass=document.getElementById("pass").value
+
+if(pass=="112233"){
+
+document.getElementById("panel").style.display="block"
+
+loadTeams()
+
+}else{
+
+alert("Wrong Password")
+
+}
+
+}
+
+function loadTeams(){
+
+let table=document.getElementById("teamsTable")
+
+table.innerHTML=`
+<tr>
+<th>Team</th>
+<th>Leader</th>
+<th>WhatsApp</th>
+<th>Players</th>
+<th>Actions</th>
+</tr>
+`
+
+teams.forEach((t,index)=>{
+
+let row=`
+<tr>
+<td>${t.name}</td>
+<td>${t.leader}</td>
+<td>${t.whatsapp}</td>
+<td>${t.players.join("<br>")}</td>
+<td>
+<button onclick="editTeam(${index})">Edit</button>
+<button onclick="deleteTeam(${index})">Delete</button>
+</td>
+</tr>
+`
+
+table.innerHTML+=row
+
+})
+
+}
+
+function deleteTeam(index){
+
+if(confirm("Delete this team?")){
+
+teams.splice(index,1)
+
+localStorage.setItem("teams",JSON.stringify(teams))
+
+loadTeams()
+
+}
+
+}
+
+function editTeam(index){
+
+let team=teams[index]
+
+let newName=prompt("Team Name",team.name)
+let newLeader=prompt("Leader Name",team.leader)
+let newWhats=prompt("WhatsApp",team.whatsapp)
+
+if(newName && newLeader && newWhats){
+
+team.name=newName
+team.leader=newLeader
+team.whatsapp=newWhats
+
+teams[index]=team
+
+localStorage.setItem("teams",JSON.stringify(teams))
+
+loadTeams()
+
+}
+
+}
+
+function reset(){
+
+localStorage.removeItem("teams")
+
+alert("Tournament Reset")
+
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>
